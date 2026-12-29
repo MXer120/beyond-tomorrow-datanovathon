@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GridPulse AI — Conformal Grid Carbon Forecaster &amp; Workload Scheduler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GP</div>
+        <div>
+          <div class="brand-title">GridPulse AI</div>
+          <div class="brand-sub">Conformal Physics-Informed Grid Carbon Forecaster &amp; Convex Scheduler</div>
+        </div>
+      </div>
+
+      <div class="controls-inline">
+        <div class="seg-group" id="gridToggle" role="group" aria-label="Grid selector">
+          <button class="seg-btn active" data-grid="DE">Germany DE-LU</button>
+          <button class="seg-btn" data-grid="UK">United Kingdom GB</button>
+        </div>
+
+        <div class="seg-group" id="horizonToggle" role="group" aria-label="Horizon selector">
+          <button class="seg-btn" data-h="h1">+1h</button>
+          <button class="seg-btn active" data-h="h6">+6h</button>
+          <button class="seg-btn" data-h="h24">+24h</button>
+        </div>
+
+        <span class="pill pill-emerald" id="dataPill">
+          <span class="dot dot-emerald"></span>
+          Held-Out Dec 2026
+        </span>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Headline metrics">
+      <div class="kpi-card">
+        <div class="kpi-head"><span>Held-Out MAE</span><span class="dot dot-teal"></span></div>
+        <div class="kpi-val" id="kpiMae">--</div>
+        <div class="kpi-sub" id="kpiMaeSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head"><span>80% Coverage</span><span class="dot dot-emerald"></span></div>
+        <div class="kpi-val" id="kpiCov">--</div>
+        <div class="kpi-sub" id="kpiCovSub">Nominal 80.0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head"><span>Surplus AUROC</span><span class="dot dot-blue"></span></div>
+        <div class="kpi-val" id="kpiAuroc">--</div>
+        <div class="kpi-sub" id="kpiAurocSub">Calibrated Risk</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head"><span>CO₂ Avoided</span><span class="dot dot-emerald"></span></div>
+        <div class="kpi-val" id="kpiCo2">--</div>
+        <div class="kpi-sub" id="kpiCo2Sub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head"><span>Edge Latency</span><span class="dot dot-amber"></span></div>
+        <div class="kpi-val" id="kpiLat">--</div>
+        <div class="kpi-sub">Per 1,000 Forecasts</div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="dot dot-teal"></span>
+            <span id="mainChartTitle">Conformal Carbon Trajectory &amp; Optimal Dispatch</span>
+          </div>
+          <div class="controls-inline">
+            <div class="seg-group" id="windowToggle">
+              <button class="seg-btn active" data-days="7">7 Days</button>
+              <button class="seg-btn" data-days="14">14 Days</button>
+              <button class="seg-btn" data-days="2">48 Hours</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="mainChartWrap">
+          <canvas id="mainChart"></canvas>
+          <div class="tooltip" id="mainTooltip"></div>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="dot dot-teal"></span>GridPulse-CP q50 + 80% Band</span>
+          <span class="legend-item"><span class="dot" style="background:#f8fafc"></span>Realized Actual CO₂</span>
+          <span class="legend-item"><span class="dot dot-emerald"></span>Optimal Scheduled Load (MW)</span>
+          <span class="legend-item"><span class="dot dot-amber"></span>Surplus / Curtailment Window</span>
+        </div>
+
+        <div class="card-header" style="margin-top:16px">
+          <div class="card-title">
+            <span class="dot dot-blue"></span>
+            <span id="subChartTitle">Wholesale Price &amp; Surplus Probability</span>
+          </div>
+          <span class="pill pill-blue" id="subChartPill">Live Telemetry</span>
+        </div>
+        <div class="chart-wrap sm" id="subChartWrap">
+          <canvas id="subChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="dot dot-emerald"></span>
+            <span>Live Risk-Aware LP Scheduler</span>
+          </div>
+          <span class="pill pill-teal">In-Browser Solver</span>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-row">
+            <label class="slider-label" for="profileSelect"><span>Industrial Workload</span></label>
+            <select id="profileSelect"></select>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Daily Energy Quota</span>
+              <strong id="valMwh">48 MWh</strong>
+            </div>
+            <input type="range" id="slMwh" min="6" max="180" step="2" value="48" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Peak Capacity (P_max)</span>
+              <strong id="valMaxMw">6.0 MW</strong>
+            </div>
+            <input type="range" id="slMaxMw" min="1" max="20" step="0.5" value="6" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Conformal Risk Weight (λ · q90)</span>
+              <strong id="valLambda">0.35</strong>
+            </div>
+            <input type="range" id="slLambda" min="0" max="1" step="0.05" value="0.35" />
+          </div>
+
+          <div class="slider-row" id="betaRow">
+            <div class="slider-label">
+              <span>Wholesale Cost Weight (β)</span>
+              <strong id="valBeta">0.25</strong>
+            </div>
+            <input type="range" id="slBeta" min="0" max="1" step="0.05" value="0.25" />
+          </div>
+        </div>
+
+        <div class="sched-metrics">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Realized CO₂ Cut</div>
+            <div class="mini-stat-val" style="color:var(--emerald)" id="stCo2Pct">--</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Annual CO₂ Saved</div>
+            <div class="mini-stat-val" id="stTonnes">--</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Oracle Capture</div>
+            <div class="mini-stat-val" style="color:var(--teal)" id="stOracle">--</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label" id="stCostLabel">Annual EUR Saved</div>
+            <div class="mini-stat-val" style="color:var(--amber)" id="stCost">--</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Uniform Load CO₂</div>
+            <div class="mini-stat-val" style="font-size:15px" id="stUnifKg">--</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">GridPulse-CP CO₂</div>
+            <div class="mini-stat-val" style="font-size:15px;color:var(--emerald)" id="stCpKg">--</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="card-title" style="font-size:12.5px;margin-bottom:8px">
+            <span class="dot dot-amber"></span>
+            <span>Stacker Ensemble Weights</span>
+          </div>
+          <div id="weightsPills" class="controls-inline"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="dot dot-teal"></span>
+            <span id="benchTitle">Out-of-Sample Model Benchmarks</span>
+          </div>
+          <span class="pill pill-emerald">Strict Chronological Split</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="num">MAE</th>
+              <th class="num">vs Pers.</th>
+              <th class="num">Pinball</th>
+              <th class="num">Cov 80%</th>
+              <th class="num">Winkler</th>
+            </tr>
+          </thead>
+          <tbody id="benchBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="dot dot-blue"></span>
+            <span>Top Causal &amp; Physics Drivers</span>
+          </div>
+          <span class="pill pill-blue">Zero Future Leakage</span>
+        </div>
+        <div class="feat-list" id="featList"></div>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span id="sourceFooter">Open Data: Bundesnetzagentur SMARD (CC-BY 4.0) &bull; UK NESO (CC-BY 4.0) &bull; Open-Meteo (CC-BY 4.0)</span>
+      <span>GridPulse AI v1.0.0 &bull; Beyond Tomorrow Summit Chapter 02</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

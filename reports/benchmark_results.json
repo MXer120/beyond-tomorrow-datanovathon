@@ -1,0 +1,1126 @@
+{
+  "project": "GridPulse AI",
+  "version": "1.0.0",
+  "data_window_utc": {
+    "start": "2026-07-01",
+    "end": "2026-12-27",
+    "total_hours_per_grid": 4320
+  },
+  "data_sources": {
+    "DE": "Bundesnetzagentur SMARD (CC-BY 4.0) + Open-Meteo Historical Archive (CC-BY 4.0)",
+    "UK": "UK NESO Official Carbon Intensity API (CC-BY 4.0) + Open-Meteo Historical Archive (CC-BY 4.0)"
+  },
+  "benchmarks": {
+    "DE": {
+      "h1": {
+        "horizon_hours": 1,
+        "n_train": 2488,
+        "n_calib": 829,
+        "n_test": 830,
+        "test_start_utc": "2026-11-23 08:00:00+00:00",
+        "test_end_utc": "2026-12-27 21:00:00+00:00",
+        "inference_ms_per_1000": 69.76,
+        "stacker_weights": {
+          "Persistence_24h": 0.003,
+          "PhysicsRidge": 0.1518,
+          "LightGBM_Quantile": 0.7528,
+          "XGBoost_Quantile": 0.0924
+        },
+        "metrics_by_model": {
+          "Persistence_24h": {
+            "mae": 93.233,
+            "rmse": 122.552,
+            "smape_pct": 25.15,
+            "pinball_mean": 30.101,
+            "cov80": 0.7482,
+            "cov80_error_pp": 5.18,
+            "width80": 280.43,
+            "winkler80": 436.86,
+            "spearman_r": 0.4861,
+            "mae_delta_vs_persist": 0.0,
+            "mae_gain_pct_vs_persist": -0.0,
+            "paired_t_vs_persist": 0.0
+          },
+          "PhysicsRidge": {
+            "mae": 10.405,
+            "rmse": 17.802,
+            "smape_pct": 2.87,
+            "pinball_mean": 3.321,
+            "cov80": 0.8349,
+            "cov80_error_pp": 3.49,
+            "width80": 33.85,
+            "winkler80": 47.62,
+            "spearman_r": 0.9901,
+            "mae_delta_vs_persist": -82.828,
+            "mae_gain_pct_vs_persist": 88.84,
+            "paired_t_vs_persist": -29.86
+          },
+          "LightGBM_Quantile": {
+            "mae": 7.619,
+            "rmse": 15.619,
+            "smape_pct": 2.09,
+            "pinball_mean": 2.633,
+            "cov80": 0.7072,
+            "cov80_error_pp": 9.28,
+            "width80": 20.55,
+            "winkler80": 40.9,
+            "spearman_r": 0.9927,
+            "mae_delta_vs_persist": -85.613,
+            "mae_gain_pct_vs_persist": 91.83,
+            "paired_t_vs_persist": -30.9
+          },
+          "XGBoost_Quantile": {
+            "mae": 7.267,
+            "rmse": 15.371,
+            "smape_pct": 2.03,
+            "pinball_mean": 2.604,
+            "cov80": 0.9434,
+            "cov80_error_pp": 14.34,
+            "width80": 34.85,
+            "winkler80": 41.78,
+            "spearman_r": 0.9928,
+            "mae_delta_vs_persist": -85.966,
+            "mae_gain_pct_vs_persist": 92.21,
+            "paired_t_vs_persist": -31.22
+          },
+          "GridPulse_CQR_Static": {
+            "mae": 7.687,
+            "rmse": 15.663,
+            "smape_pct": 2.11,
+            "pinball_mean": 2.613,
+            "cov80": 0.8096,
+            "cov80_error_pp": 0.96,
+            "width80": 25.7,
+            "winkler80": 39.95,
+            "spearman_r": 0.9927,
+            "mae_delta_vs_persist": -85.546,
+            "mae_gain_pct_vs_persist": 91.76,
+            "paired_t_vs_persist": -30.94
+          },
+          "GridPulse_CP_Adaptive": {
+            "mae": 7.687,
+            "rmse": 15.663,
+            "smape_pct": 2.11,
+            "pinball_mean": 2.63,
+            "cov80": 0.8,
+            "cov80_error_pp": 0.0,
+            "width80": 25.81,
+            "winkler80": 40.48,
+            "spearman_r": 0.9927,
+            "mae_delta_vs_persist": -85.546,
+            "mae_gain_pct_vs_persist": 91.76,
+            "paired_t_vs_persist": -30.94
+          }
+        },
+        "curtailment_metrics": {
+          "base_rate": 0.406,
+          "auroc": 0.9958,
+          "pr_auc": 0.9919,
+          "brier": 0.0151,
+          "brier_skill_vs_climatology": 0.9374
+        },
+        "top_features": [
+          [
+            "ci_diff_1h",
+            0.0407
+          ],
+          [
+            "vre_diff_1h",
+            0.0274
+          ],
+          [
+            "solar_now",
+            0.0222
+          ],
+          [
+            "t_solar_elev_deg",
+            0.0187
+          ],
+          [
+            "t_clear_sky_ramp",
+            0.0162
+          ],
+          [
+            "price_now",
+            0.0158
+          ],
+          [
+            "gas_now",
+            0.0154
+          ],
+          [
+            "wx_north_cloud_now",
+            0.0152
+          ],
+          [
+            "wind_off_ramp_3h",
+            0.015
+          ],
+          [
+            "load_now",
+            0.015
+          ]
+        ]
+      },
+      "h6": {
+        "horizon_hours": 6,
+        "n_train": 2481,
+        "n_calib": 823,
+        "n_test": 830,
+        "test_start_utc": "2026-11-23 10:00:00+00:00",
+        "test_end_utc": "2026-12-27 23:00:00+00:00",
+        "inference_ms_per_1000": 59.88,
+        "stacker_weights": {
+          "Persistence_24h": 0.0,
+          "PhysicsRidge": 0.4657,
+          "LightGBM_Quantile": 0.4627,
+          "XGBoost_Quantile": 0.0716
+        },
+        "metrics_by_model": {
+          "Persistence_24h": {
+            "mae": 94.072,
+            "rmse": 123.917,
+            "smape_pct": 25.41,
+            "pinball_mean": 30.428,
+            "cov80": 0.7458,
+            "cov80_error_pp": 5.42,
+            "width80": 280.6,
+            "winkler80": 442.49,
+            "spearman_r": 0.48,
+            "mae_delta_vs_persist": 0.0,
+            "mae_gain_pct_vs_persist": -0.0,
+            "paired_t_vs_persist": 0.0
+          },
+          "PhysicsRidge": {
+            "mae": 50.777,
+            "rmse": 64.359,
+            "smape_pct": 14.61,
+            "pinball_mean": 15.829,
+            "cov80": 0.7578,
+            "cov80_error_pp": 4.22,
+            "width80": 137.66,
+            "winkler80": 220.98,
+            "spearman_r": 0.8765,
+            "mae_delta_vs_persist": -43.295,
+            "mae_gain_pct_vs_persist": 46.02,
+            "paired_t_vs_persist": -16.01
+          },
+          "LightGBM_Quantile": {
+            "mae": 45.398,
+            "rmse": 58.292,
+            "smape_pct": 12.67,
+            "pinball_mean": 16.14,
+            "cov80": 0.5807,
+            "cov80_error_pp": 21.93,
+            "width80": 97.27,
+            "winkler80": 257.2,
+            "spearman_r": 0.8905,
+            "mae_delta_vs_persist": -48.673,
+            "mae_gain_pct_vs_persist": 51.74,
+            "paired_t_vs_persist": -19.28
+          },
+          "XGBoost_Quantile": {
+            "mae": 46.588,
+            "rmse": 60.774,
+            "smape_pct": 12.88,
+            "pinball_mean": 15.153,
+            "cov80": 0.8289,
+            "cov80_error_pp": 2.89,
+            "width80": 159.28,
+            "winkler80": 221.65,
+            "spearman_r": 0.8768,
+            "mae_delta_vs_persist": -47.484,
+            "mae_gain_pct_vs_persist": 50.48,
+            "paired_t_vs_persist": -20.87
+          },
+          "GridPulse_CQR_Static": {
+            "mae": 44.638,
+            "rmse": 57.676,
+            "smape_pct": 12.65,
+            "pinball_mean": 14.495,
+            "cov80": 0.7904,
+            "cov80_error_pp": 0.96,
+            "width80": 140.89,
+            "winkler80": 211.66,
+            "spearman_r": 0.8927,
+            "mae_delta_vs_persist": -49.434,
+            "mae_gain_pct_vs_persist": 52.55,
+            "paired_t_vs_persist": -19.45
+          },
+          "GridPulse_CP_Adaptive": {
+            "mae": 44.638,
+            "rmse": 57.676,
+            "smape_pct": 12.65,
+            "pinball_mean": 14.581,
+            "cov80": 0.7904,
+            "cov80_error_pp": 0.96,
+            "width80": 146.77,
+            "winkler80": 214.25,
+            "spearman_r": 0.8927,
+            "mae_delta_vs_persist": -49.434,
+            "mae_gain_pct_vs_persist": 52.55,
+            "paired_t_vs_persist": -19.45
+          }
+        },
+        "curtailment_metrics": {
+          "base_rate": 0.4084,
+          "auroc": 0.9238,
+          "pr_auc": 0.8841,
+          "brier": 0.1061,
+          "brier_skill_vs_climatology": 0.561
+        },
+        "top_features": [
+          [
+            "wx_north_pressure_diff_6h",
+            0.0254
+          ],
+          [
+            "wx_north_pressure",
+            0.0245
+          ],
+          [
+            "ci_roll_std_168h",
+            0.02
+          ],
+          [
+            "wind_on_now",
+            0.0191
+          ],
+          [
+            "wx_south_pressure_diff_12h",
+            0.0183
+          ],
+          [
+            "t_dow_sin_2",
+            0.0179
+          ],
+          [
+            "wind_off_now",
+            0.0177
+          ],
+          [
+            "wx_north_betz_roll_24h",
+            0.0168
+          ],
+          [
+            "delta_clear_sky_ghi",
+            0.016
+          ],
+          [
+            "wx_south_pressure",
+            0.016
+          ]
+        ]
+      },
+      "h24": {
+        "horizon_hours": 24,
+        "n_train": 2452,
+        "n_calib": 802,
+        "n_test": 826,
+        "test_start_utc": "2026-11-23 14:00:00+00:00",
+        "test_end_utc": "2026-12-27 23:00:00+00:00",
+        "inference_ms_per_1000": 102.49,
+        "stacker_weights": {
+          "Persistence_24h": 0.0386,
+          "PhysicsRidge": 0.9613,
+          "LightGBM_Quantile": 0.0,
+          "XGBoost_Quantile": 0.0001
+        },
+        "metrics_by_model": {
+          "Persistence_24h": {
+            "mae": 94.483,
+            "rmse": 124.215,
+            "smape_pct": 25.52,
+            "pinball_mean": 30.515,
+            "cov80": 0.747,
+            "cov80_error_pp": 5.3,
+            "width80": 281.66,
+            "winkler80": 443.04,
+            "spearman_r": 0.4799,
+            "mae_delta_vs_persist": 0.0,
+            "mae_gain_pct_vs_persist": -0.0,
+            "paired_t_vs_persist": 0.0
+          },
+          "PhysicsRidge": {
+            "mae": 105.263,
+            "rmse": 133.032,
+            "smape_pct": 28.74,
+            "pinball_mean": 35.931,
+            "cov80": 0.5545,
+            "cov80_error_pp": 24.55,
+            "width80": 197.15,
+            "winkler80": 551.62,
+            "spearman_r": 0.4246,
+            "mae_delta_vs_persist": 10.779,
+            "mae_gain_pct_vs_persist": -11.41,
+            "paired_t_vs_persist": 3.94
+          },
+          "LightGBM_Quantile": {
+            "mae": 99.559,
+            "rmse": 123.715,
+            "smape_pct": 27.05,
+            "pinball_mean": 31.055,
+            "cov80": 0.6634,
+            "cov80_error_pp": 13.66,
+            "width80": 224.1,
+            "winkler80": 433.87,
+            "spearman_r": 0.4531,
+            "mae_delta_vs_persist": 5.075,
+            "mae_gain_pct_vs_persist": -5.37,
+            "paired_t_vs_persist": 2.69
+          },
+          "XGBoost_Quantile": {
+            "mae": 98.085,
+            "rmse": 121.026,
+            "smape_pct": 26.24,
+            "pinball_mean": 30.263,
+            "cov80": 0.6889,
+            "cov80_error_pp": 11.11,
+            "width80": 244.71,
+            "winkler80": 417.47,
+            "spearman_r": 0.4457,
+            "mae_delta_vs_persist": 3.601,
+            "mae_gain_pct_vs_persist": -3.81,
+            "paired_t_vs_persist": 1.79
+          },
+          "GridPulse_CQR_Static": {
+            "mae": 104.061,
+            "rmse": 131.524,
+            "smape_pct": 28.36,
+            "pinball_mean": 32.771,
+            "cov80": 0.8414,
+            "cov80_error_pp": 4.14,
+            "width80": 373.86,
+            "winkler80": 462.83,
+            "spearman_r": 0.4322,
+            "mae_delta_vs_persist": 9.578,
+            "mae_gain_pct_vs_persist": -10.14,
+            "paired_t_vs_persist": 3.63
+          },
+          "GridPulse_CP_Adaptive": {
+            "mae": 104.061,
+            "rmse": 131.524,
+            "smape_pct": 28.36,
+            "pinball_mean": 34.599,
+            "cov80": 0.7639,
+            "cov80_error_pp": 3.61,
+            "width80": 347.52,
+            "winkler80": 517.66,
+            "spearman_r": 0.4322,
+            "mae_delta_vs_persist": 9.578,
+            "mae_gain_pct_vs_persist": -10.14,
+            "paired_t_vs_persist": 3.63
+          }
+        },
+        "curtailment_metrics": {
+          "base_rate": 0.4068,
+          "auroc": 0.6284,
+          "pr_auc": 0.5071,
+          "brier": 0.2429,
+          "brier_skill_vs_climatology": -0.0064
+        },
+        "top_features": [
+          [
+            "wx_north_pressure",
+            0.0393
+          ],
+          [
+            "wind_off_roll_24h",
+            0.0294
+          ],
+          [
+            "load_roll_24h",
+            0.0273
+          ],
+          [
+            "solar_roll_24h",
+            0.0256
+          ],
+          [
+            "ci_roll_mean_72h",
+            0.0254
+          ],
+          [
+            "ci_roll_mean_168h",
+            0.0236
+          ],
+          [
+            "t_dow_sin_2",
+            0.0234
+          ],
+          [
+            "wx_south_betz_roll_24h",
+            0.0234
+          ],
+          [
+            "wx_south_pressure",
+            0.0234
+          ],
+          [
+            "price_roll_min_24h",
+            0.0225
+          ]
+        ]
+      }
+    },
+    "UK": {
+      "h1": {
+        "horizon_hours": 1,
+        "n_train": 2340,
+        "n_calib": 780,
+        "n_test": 781,
+        "test_start_utc": "2026-11-15 03:00:00+00:00",
+        "test_end_utc": "2026-12-26 20:00:00+00:00",
+        "inference_ms_per_1000": 86.3,
+        "stacker_weights": {
+          "Persistence_24h": 0.0057,
+          "PhysicsRidge": 0.2385,
+          "LightGBM_Quantile": 0.721,
+          "XGBoost_Quantile": 0.0348
+        },
+        "metrics_by_model": {
+          "Persistence_24h": {
+            "mae": 36.109,
+            "rmse": 48.769,
+            "smape_pct": 25.3,
+            "pinball_mean": 12.112,
+            "cov80": 0.8271,
+            "cov80_error_pp": 2.71,
+            "width80": 131.29,
+            "winkler80": 182.82,
+            "spearman_r": 0.6292,
+            "mae_delta_vs_persist": 0.0,
+            "mae_gain_pct_vs_persist": -0.0,
+            "paired_t_vs_persist": 0.0
+          },
+          "PhysicsRidge": {
+            "mae": 7.319,
+            "rmse": 9.045,
+            "smape_pct": 5.34,
+            "pinball_mean": 2.36,
+            "cov80": 0.5595,
+            "cov80_error_pp": 24.05,
+            "width80": 14.97,
+            "winkler80": 34.21,
+            "spearman_r": 0.9932,
+            "mae_delta_vs_persist": -28.789,
+            "mae_gain_pct_vs_persist": 79.73,
+            "paired_t_vs_persist": -24.47
+          },
+          "LightGBM_Quantile": {
+            "mae": 5.717,
+            "rmse": 8.212,
+            "smape_pct": 4.45,
+            "pinball_mean": 1.841,
+            "cov80": 0.758,
+            "cov80_error_pp": 4.2,
+            "width80": 14.75,
+            "winkler80": 26.66,
+            "spearman_r": 0.9916,
+            "mae_delta_vs_persist": -30.392,
+            "mae_gain_pct_vs_persist": 84.17,
+            "paired_t_vs_persist": -25.81
+          },
+          "XGBoost_Quantile": {
+            "mae": 5.349,
+            "rmse": 8.023,
+            "smape_pct": 4.24,
+            "pinball_mean": 1.824,
+            "cov80": 0.8604,
+            "cov80_error_pp": 6.04,
+            "width80": 18.72,
+            "winkler80": 27.96,
+            "spearman_r": 0.9912,
+            "mae_delta_vs_persist": -30.76,
+            "mae_gain_pct_vs_persist": 85.19,
+            "paired_t_vs_persist": -26.24
+          },
+          "GridPulse_CQR_Static": {
+            "mae": 5.879,
+            "rmse": 8.126,
+            "smape_pct": 4.49,
+            "pinball_mean": 1.868,
+            "cov80": 0.8067,
+            "cov80_error_pp": 0.67,
+            "width80": 16.96,
+            "winkler80": 26.64,
+            "spearman_r": 0.9924,
+            "mae_delta_vs_persist": -30.23,
+            "mae_gain_pct_vs_persist": 83.72,
+            "paired_t_vs_persist": -25.72
+          },
+          "GridPulse_CP_Adaptive": {
+            "mae": 5.879,
+            "rmse": 8.126,
+            "smape_pct": 4.49,
+            "pinball_mean": 1.873,
+            "cov80": 0.799,
+            "cov80_error_pp": 0.1,
+            "width80": 16.57,
+            "winkler80": 26.79,
+            "spearman_r": 0.9924,
+            "mae_delta_vs_persist": -30.23,
+            "mae_gain_pct_vs_persist": 83.72,
+            "paired_t_vs_persist": -25.72
+          }
+        },
+        "curtailment_metrics": {
+          "base_rate": 0.1242,
+          "auroc": 0.9945,
+          "pr_auc": 0.955,
+          "brier": 0.0207,
+          "brier_skill_vs_climatology": 0.81
+        },
+        "top_features": [
+          [
+            "ci_diff_1h",
+            0.038
+          ],
+          [
+            "ci_lag_1h",
+            0.0183
+          ],
+          [
+            "t_hour_sin_2",
+            0.0172
+          ],
+          [
+            "t_clear_sky_ramp",
+            0.0168
+          ],
+          [
+            "ci_lag_48h",
+            0.0168
+          ],
+          [
+            "wx_south_wind100_ms",
+            0.0168
+          ],
+          [
+            "t_hour_cos_2",
+            0.0164
+          ],
+          [
+            "ci_diff_3h",
+            0.0164
+          ],
+          [
+            "vre_roll_std_6h",
+            0.0154
+          ],
+          [
+            "mix_nuclear_ramp_3h",
+            0.0152
+          ]
+        ]
+      },
+      "h6": {
+        "horizon_hours": 6,
+        "n_train": 2326,
+        "n_calib": 772,
+        "n_test": 778,
+        "test_start_utc": "2026-11-14 20:00:00+00:00",
+        "test_end_utc": "2026-12-26 20:00:00+00:00",
+        "inference_ms_per_1000": 107.52,
+        "stacker_weights": {
+          "Persistence_24h": 0.0484,
+          "PhysicsRidge": 0.3366,
+          "LightGBM_Quantile": 0.4634,
+          "XGBoost_Quantile": 0.1516
+        },
+        "metrics_by_model": {
+          "Persistence_24h": {
+            "mae": 36.376,
+            "rmse": 49.013,
+            "smape_pct": 25.43,
+            "pinball_mean": 12.179,
+            "cov80": 0.8252,
+            "cov80_error_pp": 2.52,
+            "width80": 130.84,
+            "winkler80": 183.5,
+            "spearman_r": 0.6201,
+            "mae_delta_vs_persist": 0.0,
+            "mae_gain_pct_vs_persist": -0.0,
+            "paired_t_vs_persist": 0.0
+          },
+          "PhysicsRidge": {
+            "mae": 36.878,
+            "rmse": 42.84,
+            "smape_pct": 27.71,
+            "pinball_mean": 12.828,
+            "cov80": 0.3586,
+            "cov80_error_pp": 44.14,
+            "width80": 52.46,
+            "winkler80": 200.46,
+            "spearman_r": 0.873,
+            "mae_delta_vs_persist": 0.502,
+            "mae_gain_pct_vs_persist": -1.38,
+            "paired_t_vs_persist": 0.38
+          },
+          "LightGBM_Quantile": {
+            "mae": 28.448,
+            "rmse": 35.017,
+            "smape_pct": 20.75,
+            "pinball_mean": 8.821,
+            "cov80": 0.6787,
+            "cov80_error_pp": 12.13,
+            "width80": 62.85,
+            "winkler80": 122.38,
+            "spearman_r": 0.863,
+            "mae_delta_vs_persist": -7.928,
+            "mae_gain_pct_vs_persist": 21.79,
+            "paired_t_vs_persist": -6.91
+          },
+          "XGBoost_Quantile": {
+            "mae": 28.412,
+            "rmse": 35.903,
+            "smape_pct": 20.66,
+            "pinball_mean": 8.745,
+            "cov80": 0.7841,
+            "cov80_error_pp": 1.59,
+            "width80": 81.05,
+            "winkler80": 120.3,
+            "spearman_r": 0.8487,
+            "mae_delta_vs_persist": -7.964,
+            "mae_gain_pct_vs_persist": 21.89,
+            "paired_t_vs_persist": -6.98
+          },
+          "GridPulse_CQR_Static": {
+            "mae": 30.139,
+            "rmse": 36.063,
+            "smape_pct": 21.62,
+            "pinball_mean": 8.906,
+            "cov80": 0.8033,
+            "cov80_error_pp": 0.33,
+            "width80": 87.27,
+            "winkler80": 116.5,
+            "spearman_r": 0.8763,
+            "mae_delta_vs_persist": -6.237,
+            "mae_gain_pct_vs_persist": 17.15,
+            "paired_t_vs_persist": -5.48
+          },
+          "GridPulse_CP_Adaptive": {
+            "mae": 30.139,
+            "rmse": 36.063,
+            "smape_pct": 21.62,
+            "pinball_mean": 9.127,
+            "cov80": 0.8046,
+            "cov80_error_pp": 0.46,
+            "width80": 91.65,
+            "winkler80": 123.12,
+            "spearman_r": 0.8763,
+            "mae_delta_vs_persist": -6.237,
+            "mae_gain_pct_vs_persist": 17.15,
+            "paired_t_vs_persist": -5.48
+          }
+        },
+        "curtailment_metrics": {
+          "base_rate": 0.1208,
+          "auroc": 0.8852,
+          "pr_auc": 0.4309,
+          "brier": 0.1003,
+          "brier_skill_vs_climatology": 0.0559
+        },
+        "top_features": [
+          [
+            "mix_imports_roll_24h",
+            0.0219
+          ],
+          [
+            "wx_north_pressure_diff_6h",
+            0.0197
+          ],
+          [
+            "t_dow_sin_1",
+            0.0192
+          ],
+          [
+            "vre_roll_std_72h",
+            0.0174
+          ],
+          [
+            "mix_imports_now",
+            0.0174
+          ],
+          [
+            "t_dow_sin_2",
+            0.017
+          ],
+          [
+            "wx_south_pressure",
+            0.017
+          ],
+          [
+            "wx_south_temp2m",
+            0.017
+          ],
+          [
+            "ci_lag_24h",
+            0.0163
+          ],
+          [
+            "ci_diff_24h",
+            0.0163
+          ]
+        ]
+      },
+      "h24": {
+        "horizon_hours": 24,
+        "n_train": 2279,
+        "n_calib": 744,
+        "n_test": 768,
+        "test_start_utc": "2026-11-13 23:00:00+00:00",
+        "test_end_utc": "2026-12-26 20:00:00+00:00",
+        "inference_ms_per_1000": 53.83,
+        "stacker_weights": {
+          "Persistence_24h": 0.1871,
+          "PhysicsRidge": 0.3971,
+          "LightGBM_Quantile": 0.3749,
+          "XGBoost_Quantile": 0.0409
+        },
+        "metrics_by_model": {
+          "Persistence_24h": {
+            "mae": 38.073,
+            "rmse": 50.851,
+            "smape_pct": 26.32,
+            "pinball_mean": 12.642,
+            "cov80": 0.8125,
+            "cov80_error_pp": 1.25,
+            "width80": 130.61,
+            "winkler80": 188.91,
+            "spearman_r": 0.5687,
+            "mae_delta_vs_persist": 0.0,
+            "mae_gain_pct_vs_persist": -0.0,
+            "paired_t_vs_persist": 0.0
+          },
+          "PhysicsRidge": {
+            "mae": 62.79,
+            "rmse": 75.608,
+            "smape_pct": 46.33,
+            "pinball_mean": 22.127,
+            "cov80": 0.4076,
+            "cov80_error_pp": 39.24,
+            "width80": 91.58,
+            "winkler80": 349.87,
+            "spearman_r": 0.3887,
+            "mae_delta_vs_persist": 24.717,
+            "mae_gain_pct_vs_persist": -64.92,
+            "paired_t_vs_persist": 13.04
+          },
+          "LightGBM_Quantile": {
+            "mae": 46.803,
+            "rmse": 56.17,
+            "smape_pct": 31.59,
+            "pinball_mean": 14.83,
+            "cov80": 0.5482,
+            "cov80_error_pp": 25.18,
+            "width80": 83.75,
+            "winkler80": 210.89,
+            "spearman_r": 0.4315,
+            "mae_delta_vs_persist": 8.73,
+            "mae_gain_pct_vs_persist": -22.93,
+            "paired_t_vs_persist": 6.53
+          },
+          "XGBoost_Quantile": {
+            "mae": 45.25,
+            "rmse": 54.588,
+            "smape_pct": 30.16,
+            "pinball_mean": 13.796,
+            "cov80": 0.6302,
+            "cov80_error_pp": 16.98,
+            "width80": 97.66,
+            "winkler80": 187.62,
+            "spearman_r": 0.5027,
+            "mae_delta_vs_persist": 7.177,
+            "mae_gain_pct_vs_persist": -18.85,
+            "paired_t_vs_persist": 5.71
+          },
+          "GridPulse_CQR_Static": {
+            "mae": 46.954,
+            "rmse": 57.173,
+            "smape_pct": 32.07,
+            "pinball_mean": 14.416,
+            "cov80": 0.888,
+            "cov80_error_pp": 8.8,
+            "width80": 175.17,
+            "winkler80": 197.71,
+            "spearman_r": 0.5191,
+            "mae_delta_vs_persist": 8.881,
+            "mae_gain_pct_vs_persist": -23.33,
+            "paired_t_vs_persist": 6.4
+          },
+          "GridPulse_CP_Adaptive": {
+            "mae": 46.954,
+            "rmse": 57.173,
+            "smape_pct": 32.07,
+            "pinball_mean": 14.198,
+            "cov80": 0.806,
+            "cov80_error_pp": 0.6,
+            "width80": 150.32,
+            "winkler80": 191.17,
+            "spearman_r": 0.5191,
+            "mae_delta_vs_persist": 8.881,
+            "mae_gain_pct_vs_persist": -23.33,
+            "paired_t_vs_persist": 6.4
+          }
+        },
+        "curtailment_metrics": {
+          "base_rate": 0.1133,
+          "auroc": 0.7379,
+          "pr_auc": 0.2523,
+          "brier": 0.0995,
+          "brier_skill_vs_climatology": 0.0093
+        },
+        "top_features": [
+          [
+            "mix_solar_roll_24h",
+            0.0384
+          ],
+          [
+            "vre_roll_std_168h",
+            0.0345
+          ],
+          [
+            "mix_nuclear_roll_24h",
+            0.0304
+          ],
+          [
+            "vre_roll_mean_168h",
+            0.0279
+          ],
+          [
+            "t_dow_sin_1",
+            0.025
+          ],
+          [
+            "wx_north_pressure",
+            0.0242
+          ],
+          [
+            "ci_roll_mean_72h",
+            0.0231
+          ],
+          [
+            "vre_roll_mean_72h",
+            0.0221
+          ],
+          [
+            "wx_south_pressure",
+            0.0219
+          ],
+          [
+            "vre_roll_std_24h",
+            0.0196
+          ]
+        ]
+      }
+    }
+  },
+  "scheduler_impact": {
+    "DE": [
+      {
+        "profile_id": "ai_cluster",
+        "profile_name": "AI / HPC Training Cluster",
+        "n_test_days": 34,
+        "daily_mwh": 48.0,
+        "uniform_mean_kg_co2_day": 19260.3,
+        "point_mean_kg_co2_day": 17873.4,
+        "gridpulse_cp_mean_kg_co2_day": 17946.9,
+        "oracle_mean_kg_co2_day": 17510.4,
+        "co2_reduction_cp_pct": 6.82,
+        "co2_reduction_point_pct": 7.2,
+        "co2_reduction_oracle_pct": 9.09,
+        "oracle_capture_pct": 75.1,
+        "annual_tonnes_co2_saved": 479.4,
+        "p90_tail_co2_uniform_kg": 27586.0,
+        "p90_tail_co2_point_kg": 26007.9,
+        "p90_tail_co2_cp_kg": 26012.4,
+        "surplus_mwh_day_uniform": 19.76,
+        "surplus_mwh_day_cp": 23.75,
+        "surplus_absorption_lift_x": 1.2,
+        "uniform_mean_eur_day": 10280.4,
+        "gridpulse_cp_mean_eur_day": 9126.0,
+        "cost_savings_pct": 11.23,
+        "annual_eur_saved": 421356.0
+      },
+      {
+        "profile_id": "ev_depot",
+        "profile_name": "Commercial EV Fleet Depot",
+        "n_test_days": 34,
+        "daily_mwh": 18.0,
+        "uniform_mean_kg_co2_day": 7222.6,
+        "point_mean_kg_co2_day": 6485.9,
+        "gridpulse_cp_mean_kg_co2_day": 6546.1,
+        "oracle_mean_kg_co2_day": 6314.8,
+        "co2_reduction_cp_pct": 9.37,
+        "co2_reduction_point_pct": 10.2,
+        "co2_reduction_oracle_pct": 12.57,
+        "oracle_capture_pct": 74.5,
+        "annual_tonnes_co2_saved": 246.9,
+        "p90_tail_co2_uniform_kg": 10344.8,
+        "p90_tail_co2_point_kg": 9449.8,
+        "p90_tail_co2_cp_kg": 9455.2,
+        "surplus_mwh_day_uniform": 7.41,
+        "surplus_mwh_day_cp": 9.44,
+        "surplus_absorption_lift_x": 1.27,
+        "uniform_mean_eur_day": 3855.15,
+        "gridpulse_cp_mean_eur_day": 3261.12,
+        "cost_savings_pct": 15.41,
+        "annual_eur_saved": 216821.0
+      },
+      {
+        "profile_id": "green_h2",
+        "profile_name": "Green H2 PEM Electrolyzer",
+        "n_test_days": 34,
+        "daily_mwh": 120.0,
+        "uniform_mean_kg_co2_day": 48150.6,
+        "point_mean_kg_co2_day": 44970.0,
+        "gridpulse_cp_mean_kg_co2_day": 45154.1,
+        "oracle_mean_kg_co2_day": 44153.1,
+        "co2_reduction_cp_pct": 6.22,
+        "co2_reduction_point_pct": 6.61,
+        "co2_reduction_oracle_pct": 8.3,
+        "oracle_capture_pct": 75.0,
+        "annual_tonnes_co2_saved": 1093.7,
+        "p90_tail_co2_uniform_kg": 68965.1,
+        "p90_tail_co2_point_kg": 66302.2,
+        "p90_tail_co2_cp_kg": 66197.8,
+        "surplus_mwh_day_uniform": 49.41,
+        "surplus_mwh_day_cp": 58.62,
+        "surplus_absorption_lift_x": 1.19,
+        "uniform_mean_eur_day": 25700.99,
+        "gridpulse_cp_mean_eur_day": 22987.32,
+        "cost_savings_pct": 10.56,
+        "annual_eur_saved": 990490.0
+      },
+      {
+        "profile_id": "cold_storage",
+        "profile_name": "Industrial Cold-Storage Warehouse",
+        "n_test_days": 34,
+        "daily_mwh": 24.0,
+        "uniform_mean_kg_co2_day": 9630.1,
+        "point_mean_kg_co2_day": 9077.9,
+        "gridpulse_cp_mean_kg_co2_day": 9113.9,
+        "oracle_mean_kg_co2_day": 8946.4,
+        "co2_reduction_cp_pct": 5.36,
+        "co2_reduction_point_pct": 5.73,
+        "co2_reduction_oracle_pct": 7.1,
+        "oracle_capture_pct": 75.5,
+        "annual_tonnes_co2_saved": 188.4,
+        "p90_tail_co2_uniform_kg": 13793.0,
+        "p90_tail_co2_point_kg": 13232.3,
+        "p90_tail_co2_cp_kg": 13232.4,
+        "surplus_mwh_day_uniform": 9.88,
+        "surplus_mwh_day_cp": 11.44,
+        "surplus_absorption_lift_x": 1.16,
+        "uniform_mean_eur_day": 5140.2,
+        "gridpulse_cp_mean_eur_day": 4696.68,
+        "cost_savings_pct": 8.63,
+        "annual_eur_saved": 161885.0
+      }
+    ],
+    "UK": [
+      {
+        "profile_id": "ai_cluster",
+        "profile_name": "AI / HPC Training Cluster",
+        "n_test_days": 29,
+        "daily_mwh": 48.0,
+        "uniform_mean_kg_co2_day": 7961.0,
+        "point_mean_kg_co2_day": 7271.2,
+        "gridpulse_cp_mean_kg_co2_day": 7286.9,
+        "oracle_mean_kg_co2_day": 6681.3,
+        "co2_reduction_cp_pct": 8.47,
+        "co2_reduction_point_pct": 8.66,
+        "co2_reduction_oracle_pct": 16.07,
+        "oracle_capture_pct": 52.7,
+        "annual_tonnes_co2_saved": 246.0,
+        "p90_tail_co2_uniform_kg": 11205.2,
+        "p90_tail_co2_point_kg": 10838.5,
+        "p90_tail_co2_cp_kg": 10898.5,
+        "surplus_mwh_day_uniform": 4.14,
+        "surplus_mwh_day_cp": 5.14,
+        "surplus_absorption_lift_x": 1.24,
+        "uniform_mean_eur_day": null,
+        "gridpulse_cp_mean_eur_day": null,
+        "cost_savings_pct": null,
+        "annual_eur_saved": null
+      },
+      {
+        "profile_id": "ev_depot",
+        "profile_name": "Commercial EV Fleet Depot",
+        "n_test_days": 29,
+        "daily_mwh": 18.0,
+        "uniform_mean_kg_co2_day": 2985.4,
+        "point_mean_kg_co2_day": 2616.4,
+        "gridpulse_cp_mean_kg_co2_day": 2624.7,
+        "oracle_mean_kg_co2_day": 2312.4,
+        "co2_reduction_cp_pct": 12.08,
+        "co2_reduction_point_pct": 12.36,
+        "co2_reduction_oracle_pct": 22.54,
+        "oracle_capture_pct": 53.6,
+        "annual_tonnes_co2_saved": 131.6,
+        "p90_tail_co2_uniform_kg": 4201.9,
+        "p90_tail_co2_point_kg": 4019.4,
+        "p90_tail_co2_cp_kg": 4030.2,
+        "surplus_mwh_day_uniform": 1.55,
+        "surplus_mwh_day_cp": 2.07,
+        "surplus_absorption_lift_x": 1.33,
+        "uniform_mean_eur_day": null,
+        "gridpulse_cp_mean_eur_day": null,
+        "cost_savings_pct": null,
+        "annual_eur_saved": null
+      },
+      {
+        "profile_id": "green_h2",
+        "profile_name": "Green H2 PEM Electrolyzer",
+        "n_test_days": 29,
+        "daily_mwh": 120.0,
+        "uniform_mean_kg_co2_day": 19902.4,
+        "point_mean_kg_co2_day": 18436.4,
+        "gridpulse_cp_mean_kg_co2_day": 18499.5,
+        "oracle_mean_kg_co2_day": 17153.6,
+        "co2_reduction_cp_pct": 7.05,
+        "co2_reduction_point_pct": 7.37,
+        "co2_reduction_oracle_pct": 13.81,
+        "oracle_capture_pct": 51.0,
+        "annual_tonnes_co2_saved": 512.1,
+        "p90_tail_co2_uniform_kg": 28013.0,
+        "p90_tail_co2_point_kg": 27227.6,
+        "p90_tail_co2_cp_kg": 27345.5,
+        "surplus_mwh_day_uniform": 10.34,
+        "surplus_mwh_day_cp": 13.5,
+        "surplus_absorption_lift_x": 1.3,
+        "uniform_mean_eur_day": null,
+        "gridpulse_cp_mean_eur_day": null,
+        "cost_savings_pct": null,
+        "annual_eur_saved": null
+      },
+      {
+        "profile_id": "cold_storage",
+        "profile_name": "Industrial Cold-Storage Warehouse",
+        "n_test_days": 29,
+        "daily_mwh": 24.0,
+        "uniform_mean_kg_co2_day": 3980.5,
+        "point_mean_kg_co2_day": 3718.5,
+        "gridpulse_cp_mean_kg_co2_day": 3723.7,
+        "oracle_mean_kg_co2_day": 3486.4,
+        "co2_reduction_cp_pct": 6.45,
+        "co2_reduction_point_pct": 6.58,
+        "co2_reduction_oracle_pct": 12.41,
+        "oracle_capture_pct": 52.0,
+        "annual_tonnes_co2_saved": 93.7,
+        "p90_tail_co2_uniform_kg": 5602.6,
+        "p90_tail_co2_point_kg": 5479.6,
+        "p90_tail_co2_cp_kg": 5472.7,
+        "surplus_mwh_day_uniform": 2.07,
+        "surplus_mwh_day_cp": 2.49,
+        "surplus_absorption_lift_x": 1.21,
+        "uniform_mean_eur_day": null,
+        "gridpulse_cp_mean_eur_day": null,
+        "cost_savings_pct": null,
+        "annual_eur_saved": null
+      }
+    ]
+  },
+  "runtime_sec": 91.4
+}
