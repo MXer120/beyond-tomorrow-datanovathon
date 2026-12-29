@@ -23,7 +23,7 @@
    - Click **Register** on the Unstop page above, select Solo (1 member), fill profile (`name`, `email`, `mobile_no`, `organization`, `userType`), and complete Round 1 Application Screening.
 2. **Prepare Public Source Link + 90-Second Demo Video (Optional / Recommended for Round 2)**:
    - Make a clean public copy or toggle visibility of this repository ONLY when ready to share publicly (already privacy-audited with `0` sensitive hits!).
-   - To record a crisp 90-second demo video (`OBS` or Windows `Win+Alt+R`): run `python scripts/serve_demo.py`, open `http://127.0.0.1:8765/`, follow the 90-second script below, and upload unlisted to YouTube/Loom/Drive (or attach `deliverables/GridPulse_AI_Demo_Walkthrough.gif` as an animated preview!).
+   - **Pre-Rendered Broadcast 1080p Narrated Demo Ready Locally (git-ignored via `demo/`):** `demo/GridPulse_AI_Demo_1080p.mp4` (**`85.35s` (`1m 25.35s`)**, **`8.15 MB`**, `1920x1080` `30.00 fps` H.264 `yuv420p` + AAC `48 kHz` stereo `152 kbps`, `+faststart`, stripped metadata) — upload unlisted to YouTube/Loom/Drive (or re-record live via `python scripts/serve_demo.py` at `http://127.0.0.1:8765/`, or attach `deliverables/GridPulse_AI_Demo_Walkthrough.gif` as an animated preview).
 3. **Upload Pitch Deck on Unstop Round 2 (`PPT of the project you created`, max 50 MB)**:
    - Upload **`deliverables/GridPulse_AI_Pitch_Deck.pptx`** (`~4.3 MB`, 10 widescreen 16:9 slides — PDF copy also ready at `deliverables/GridPulse_AI_Pitch_Deck.pdf`).
    - Paste the copy-paste fields below into the submission description / project fields!
